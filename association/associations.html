@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мой персонаж как...</title>
+  <link rel="stylesheet" href="assotioations.css">
+
+</head>
+<body>
+
+  <div class="top-nav">
+    <a href="../charlist/character-list.html" class="back-btn">◀ Вернуться к списку персонажей</a>
+  </div>
+
+  <!-- Единая область, которая попадёт на итоговую картинку при скачивании -->
+  <div class="moodboard-wrapper" id="export-area">
+    
+    <div class="board">
+      <div class="board-header">
+        <h1>МОЙ ПЕРСОНАЖ КАК</h1>
+        <img src="feather.png" alt="Перо" class="header-feather">
+      </div>
+
+      <div class="grid" id="grid"></div>
+      
+      <!-- Кнопка сохранения (скрывается при экспорте в PNG) -->
+      <div class="board-footer" data-html2canvas-ignore="true">
+        <button id="saveBtn" class="save-btn">Сохранить</button>
+        <span id="saveStatus" class="save-status"></span>
+      </div>
+    </div>
+
+    <!-- Правая колонка с портретом персонажа -->
+    <div class="portrait-side">
+      <div class="portrait-frame" id="portraitBox" title="Нажмите, чтобы загрузить свой арт персонажа">
+        <img id="heroPortrait" src="" alt="Портрет персонажа">
+        <span id="portraitPlaceholder" class="portrait-placeholder">+ Портрет</span>
+      </div>
+      
+      <!-- Кнопки управления под портретом (скрываются при экспорте в PNG) -->
+      <div class="portrait-actions" data-html2canvas-ignore="true">
+        <button id="changePortraitBtn" class="action-btn">Сменить портрет 🖼️</button>
+        <button id="downloadBoardBtn" class="action-btn download-action">Скачать ассоциации ⬇️</button>
+      </div>
+    </div>
+
+  </div>
+
+  <input type="file" id="fileInput" accept="image/*" hidden>
+  <input type="file" id="portraitInput" accept="image/*" hidden>
+
+  <script src="assotiations.js"></script>
+</body>
+</html>
