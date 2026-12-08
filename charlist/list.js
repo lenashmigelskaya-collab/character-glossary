@@ -27,7 +27,7 @@ for (let i = 0; i < savedCharacters.length; i++) {
     charactersList.innerHTML += newItemHTML;
 }
 
-// Заполняем все ссылки на ассоциации (и для встроенных, и для созданных персонажей)
+
 if (typeof updateAssociationLinks === "function") {
     updateAssociationLinks();
 }
@@ -47,7 +47,7 @@ for (let i = 0; i < deleteButtons.length; i++) {
         let charName = savedCharacters[indexToDelete].name;
 
         if (confirm(`Точно удалить персонажа «${charName}» из Глоссария?`)) {
-            // Сдвигаем ключи ассоциаций в localStorage, чтобы индексы не перепутались
+            
             for (let j = indexToDelete; j < savedCharacters.length - 1; j++) {
                 let nextData = localStorage.getItem(`moodboard_custom_${j + 1}`);
                 if (nextData) {

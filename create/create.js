@@ -49,14 +49,14 @@ bioInput.addEventListener("input", function() {
 
 
 photoInput.addEventListener("change", function() {
-    let file = photoInput.files[0]; // Обязательно берём первый файл по индексу!
+    let file = photoInput.files[0]; 
     
     if (file) {
         let reader = new FileReader();
         reader.onload = function(event) {
             let tempImg = new Image();
             tempImg.onload = function() {
-                // Сжимаем картинку до аккуратного размера (максимум 500px по ширине), чтобы не переполнить localStorage
+                
                 let canvas = document.createElement("canvas");
                 let ctx = canvas.getContext("2d");
                 
@@ -65,11 +65,11 @@ photoInput.addEventListener("change", function() {
                 canvas.width = maxWidth;
                 canvas.height = tempImg.height * scale;
 
-                // Сразу накладываем чёрно-белый фильтр и контрастность
+                
                 ctx.filter = "grayscale(100%) contrast(115%)";
                 ctx.drawImage(tempImg, 0, 0, canvas.width, canvas.height);
 
-                // Сохраняем лёгкий сжатый JPEG (весит всего ~40-60 КБ вместо 3-5 МБ!)
+                
                 uploadedImageBase64 = canvas.toDataURL("image/jpeg", 0.85);
                 previewImg.src = uploadedImageBase64;
                 previewImg.style.display = "block";

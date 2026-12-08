@@ -4,7 +4,7 @@ const categories = [
   "природное явление", "птица", "запах", "космический объект"
 ];
 
-// Стандартные портреты встроенных персонажей
+
 const defaultPortraits = {
   vi: "../vi/viportrait.png",
   symmetra: "../symmetra/sym.png",
@@ -17,7 +17,7 @@ function getAssociationsData(charId) {
   const raw = localStorage.getItem(`moodboard_${charId}`);
   if (!raw) return null;
   const parsed = JSON.parse(raw);
-  // Поддержка и старого формата (массив), и нового (объект с images и portrait)
+  
   const arr = Array.isArray(parsed) ? parsed : (parsed.images || []);
   const filledCount = arr.filter(item => item !== null).length;
   return filledCount > 0 ? { images: arr, count: filledCount } : null;
@@ -55,7 +55,7 @@ if (grid && fileInput) {
   const charId = params.get("id") || "vi";
   const storageKey = `moodboard_${charId}`;
 
-  // Загружаем сохранённые данные
+  
   const rawSaved = JSON.parse(localStorage.getItem(storageKey));
   let draftImages = Array(12).fill(null);
   let draftPortrait = null;
@@ -67,7 +67,7 @@ if (grid && fileInput) {
     draftPortrait = rawSaved.portrait || null;
   }
 
-  // Если отдельный арт для мудборда не загружали, подтягиваем родной портрет персонажа
+  
   if (!draftPortrait) {
     if (defaultPortraits[charId]) {
       draftPortrait = defaultPortraits[charId];
@@ -116,7 +116,7 @@ if (grid && fileInput) {
         delBtn.className = "delete-img-btn";
         delBtn.textContent = "✕";
         delBtn.title = "Удалить картинку";
-        delBtn.setAttribute("data-html2canvas-ignore", "true"); // Чтобы крестик не попал на скачанную картинку
+        delBtn.setAttribute("data-html2canvas-ignore", "true"); 
         delBtn.addEventListener("click", (e) => {
           e.stopPropagation();
           draftImages[index] = null;
@@ -128,7 +128,7 @@ if (grid && fileInput) {
         const plus = document.createElement("span");
         plus.className = "placeholder";
         plus.textContent = "+";
-        plus.setAttribute("data-html2canvas-ignore", "true"); // Чтобы плюсик в пустой ячейке не попал на скрин
+        plus.setAttribute("data-html2canvas-ignore", "true"); 
         box.appendChild(plus);
       }
 
@@ -143,7 +143,7 @@ if (grid && fileInput) {
     });
   }
 
-  // Загрузка картинки в ячейку сетки
+  
   fileInput.addEventListener("change", (e) => {
     const file = e.target.files[0];
     if (!file || activeIndex === null) return;
@@ -171,7 +171,7 @@ if (grid && fileInput) {
     reader.readAsDataURL(file);
   });
 
-  // Загрузка или смена правого портрета
+  
   if (portraitBox && portraitInput) {
     portraitBox.addEventListener("click", () => portraitInput.click());
     if (changePortraitBtn) {
@@ -206,7 +206,7 @@ if (grid && fileInput) {
     });
   }
 
-  // Кнопка "Сохранить"
+  
   if (saveBtn) {
     saveBtn.addEventListener("click", () => {
       const hasAny = draftImages.some(item => item !== null);
@@ -225,7 +225,6 @@ if (grid && fileInput) {
     });
   }
 
-  // Кнопка "Скачать ассоциации" (делает чистый PNG-снимок свитка и портрета)
  if (downloadBoardBtn) {
     downloadBoardBtn.addEventListener("click", async () => {
       downloadBoardBtn.textContent = "Создаём картинку...";
@@ -240,7 +239,7 @@ if (grid && fileInput) {
   img.src = src;
 });
 
-        // Ищем картинку по нескольким возможным путям
+      
         const loadFirstAvailable = async (paths) => {
           for (const path of paths) {
             const img = await loadImg(path);
@@ -254,7 +253,7 @@ if (grid && fileInput) {
         canvas.height = 680;
         const ctx = canvas.getContext("2d");
 
-        // 1. Рисуем фон ночного леса на весь кадр (аналог background-size: cover)
+        
         ctx.fillStyle = "#0a0a0a";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -266,7 +265,7 @@ if (grid && fileInput) {
           ctx.drawImage(forestImg, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
         }
 
-        // 2. Рисуем свиток слева с мягкой тенью
+        
         const scrollX = 35;
         const scrollY = 25;
         const scrollW = 630;
@@ -286,7 +285,7 @@ if (grid && fileInput) {
         }
         ctx.restore();
 
-        // 3. Заголовок и перо на верхнем рулоне свитка
+        
         ctx.fillStyle = "#141414";
         ctx.font = "800 21px 'Segoe UI', Arial, sans-serif";
         ctx.textAlign = "center";
@@ -301,7 +300,7 @@ if (grid && fileInput) {
           ctx.restore();
         }
 
-        // 4. Сетка 4 x 3 строго внутри полотна свитка
+        
         const startX = scrollX + 68;
         const startY = scrollY + 78;
         const colW = 113;
@@ -316,7 +315,7 @@ if (grid && fileInput) {
           const x = startX + col * (colW + gapX);
           const y = startY + row * rowGap;
 
-          // Плашка заголовка категории
+          
           ctx.fillStyle = "rgba(255, 255, 255, 0.25)";
           ctx.fillRect(x, y, colW, titleH);
           ctx.strokeStyle = "#6b352c";
@@ -328,7 +327,7 @@ if (grid && fileInput) {
           ctx.textAlign = "center";
           ctx.fillText(categories[i], x + colW / 2, y + 17);
 
-          // Рамка квадратика
+          
           const boxY = y + titleH + 4;
           ctx.fillStyle = "rgba(255, 255, 255, 0.22)";
           ctx.fillRect(x, boxY, colW, boxH);
@@ -350,7 +349,7 @@ if (grid && fileInput) {
           }
         }
 
-        // 5. Портрет персонажа справа в рамке с тенью
+        
         const pX = 695;
         const pY = 115;
         const pW = 300;
@@ -383,7 +382,7 @@ if (grid && fileInput) {
         ctx.lineWidth = 3;
         ctx.strokeRect(pX, pY, pW, pH);
 
-        // Скачивание готового PNG
+        
         const link = document.createElement("a");
         link.download = `moodboard_${charId}.png`;
         link.href = canvas.toDataURL("image/png");
